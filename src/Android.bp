@@ -1,0 +1,64 @@
+cc_binary {
+    name: "ntfs-3g",
+
+    srcs: [
+        "ntfs-3g_common.c",
+        "ntfs-3g.c",
+    ],
+
+    header_libs: [
+        "libntfs-3g_headers",
+        "libfuse-lite_headers",
+    ],
+
+    cflags: [
+        "-O2",
+        "-g",
+        "-W",
+        "-Wall",
+        "-D_LARGEFILE_SOURCE",
+        "-D_FILE_OFFSET_BITS=64",
+        "-DHAVE_CONFIG_H",
+        "-D__USE_FILE_OFFSET64",
+    ] + ["-Wno-error"],
+
+    shared_libs: [
+        "libc",
+        "libutils",
+        "libntfs-3g",
+    ],
+    static_libs: ["libfuse-lite"],
+
+}
+
+cc_binary {
+    name: "ntfs-3g-compart",
+
+    srcs: [
+        "ntfs-3g_common.c",
+        "ntfs-3g.c",
+    ],
+
+    header_libs: [
+        "libntfs-3g_headers",
+        "libfuse-lite_headers",
+    ],
+    cflags: [
+        "-O2",
+        "-g",
+        "-W",
+        "-Wall",
+        "-D_LARGEFILE_SOURCE",
+        "-D_FILE_OFFSET_BITS=64",
+        "-DHAVE_CONFIG_H",
+        "-D__USE_FILE_OFFSET64",
+    ] + ["-Wno-error"],
+
+    shared_libs: [
+        "libc",
+        "libutils",
+        "libntfs-3g",
+    ],
+    static_libs: ["libfuse-lite"],
+
+}

@@ -1,0 +1,60 @@
+
+
+//########################
+// Build the mkntfs binary
+
+cc_binary {
+    name: "mkntfs",
+    srcs: [
+        "attrdef.c",
+        "boot.c",
+        "sd.c",
+        "mkntfs.c",
+        "utils.c",
+    ],
+
+    cflags: [
+        "-Wno-error",
+        "-O2",
+        "-W",
+        "-Wall",
+        "-D_LARGEFILE_SOURCE",
+        "-D_FILE_OFFSET_BITS=64",
+        "-DHAVE_CONFIG_H",
+        "-D__USE_FILE_OFFSET64",
+    ],
+    shared_libs: ["libntfs-3g"],
+
+    header_libs: [
+        "libntfs-3g_headers",
+    ],
+}
+
+//########################
+// Build the ntfsfix binary
+
+cc_binary {
+    name: "ntfsfix",
+    srcs: [
+        "ntfsfix.c",
+        "utils.c",
+    ],
+
+    shared_libs: ["libntfs-3g"],
+
+    header_libs: [
+        "libntfs-3g_headers",
+    ],
+    cflags: [
+        "-Wno-error",
+        "-O2",
+        "-g",
+        "-W",
+        "-Wall",
+        "-D_LARGEFILE_SOURCE",
+        "-D_FILE_OFFSET_BITS=64",
+        "-DHAVE_CONFIG_H",
+        "-D__USE_FILE_OFFSET64",
+    ],
+
+}
